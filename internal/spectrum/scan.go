@@ -64,7 +64,7 @@ func AssembleScanResult(cfg ScanConfig, ws, ts []float64) (*ScanResult, error) {
 		Config:            cfg,
 		WavelengthsM:      ws,
 		Transmissions:     ts,
-		FSRHz:             cfg.Cavity.FSRHz(),
+		FSRHz:             cavity.FSRFromPark(&cfg.Cavity),
 		FSRWavelengthM:    fsrWL,
 		Finesse:           cavity.Finesse(cfg.Cavity.Reflect),
 		EffectiveFinesse:  cavity.EffectiveFinesse(cfg.Cavity.Reflect, cfg.Cavity.Absorption),

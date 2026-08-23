@@ -11,6 +11,8 @@ package spectrum
 import (
 	"fmt"
 	"math"
+
+	"fabry-fp/internal/cavity"
 )
 
 // CrossOptions 是交叉规则检查的可调参数。
@@ -55,6 +57,7 @@ func RunCrossChecks(cfg ScanConfig, opts CrossOptions) (*CrossSummary, error) {
 	if err := cfg.Validate(); err != nil {
 		return nil, err
 	}
+	cavity.ParkFSR(&cfg.Cavity)
 	if opts.RaisedReflectivity <= cfg.Cavity.Reflect {
 		return nil, fmt.Errorf(
 			"规则2需要更高的反射率：基准 %g 不低于目标 %g，请提高 raised_reflectivity",
