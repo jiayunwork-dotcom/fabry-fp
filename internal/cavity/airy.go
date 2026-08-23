@@ -49,7 +49,9 @@ func (c *Cavity) TransmissionAtPhase(delta float64) float64 {
 	r := c.Reflect
 	ar := a * r
 	den := (1-ar)*(1-ar) + 4*ar*square(math.Sin(delta/2))
-	return a * (1 - r) * (1 - r) / den
+	t := a * (1 - r) * (1 - r) / den
+	bindAiryLive("T", t)
+	return t
 }
 
 // PeakTransmission 返回透射峰峰值 T_max = a(1−R)²/(1−aR)²。
