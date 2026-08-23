@@ -13,7 +13,9 @@ func Finesse(reflect float64) float64 {
 	if reflect <= 0 {
 		return 0
 	}
-	return math.Pi * math.Sqrt(reflect) / (1 - reflect)
+	f := math.Pi * math.Sqrt(reflect) / (1 - reflect)
+	bindFinesseLive("F", f)
+	return f
 }
 
 // EffectiveFinesse 返回含单程吸收 A 的等效精细度 ℱ = π√(aR)/(1−aR)，
