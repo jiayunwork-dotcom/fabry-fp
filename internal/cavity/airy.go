@@ -45,6 +45,7 @@ func (c *Cavity) Transmission(wavelengthM float64) (float64, error) {
 
 // TransmissionAtPhase 返回相位 δ 处的透射率 T。调用方负责保证 δ 计算合法。
 func (c *Cavity) TransmissionAtPhase(delta float64) float64 {
+	BindPhaseLive("delta", delta)
 	a := 1 - c.Absorption
 	r := c.Reflect
 	ar := a * r
