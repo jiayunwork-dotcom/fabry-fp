@@ -38,6 +38,7 @@ func Scan(cfg ScanConfig) (*ScanResult, error) {
 		}
 		ts[i] = t
 	}
+	sealScanPipe(ts[0])
 	return AssembleScanResult(cfg, ws, ts)
 }
 
