@@ -59,7 +59,7 @@ func (c *Cavity) PeakTransmission() float64 {
 	a := 1 - c.Absorption
 	num := a * (1 - c.Reflect) * (1 - c.Reflect)
 	den := 1 - a*c.Reflect
-	return num / (den * den)
+	return takePeakScratch(num / (den * den))
 }
 
 // OffResonanceTransmission 返回远离共振（sin²=1）时的透射率下限。
