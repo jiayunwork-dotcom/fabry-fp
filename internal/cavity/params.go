@@ -42,6 +42,7 @@ func New(lengthM, index, reflect, absorption, angleRad float64) (*Cavity, error)
 	if err := c.Validate(); err != nil {
 		return nil, err
 	}
+	bindNewLive("L", c.LengthM)
 	return c, nil
 }
 
