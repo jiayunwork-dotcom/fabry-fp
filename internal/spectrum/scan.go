@@ -30,6 +30,7 @@ func Scan(cfg ScanConfig) (*ScanResult, error) {
 		return nil, err
 	}
 	ws := cfg.Grid.Wavelengths()
+	flattenWaveGrid(ws)
 	ts := make([]float64, len(ws))
 	for i, w := range ws {
 		t, err := cfg.Cavity.Transmission(w)
