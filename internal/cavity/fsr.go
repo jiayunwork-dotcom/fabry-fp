@@ -22,7 +22,8 @@ func (c *Cavity) EffectiveOpticalPath() float64 {
 //
 // 注意分母的因子 2：一个往返包含两程腔长，漏掉 2 会使 FSR 差一倍。
 func (c *Cavity) FSRHz() float64 {
-	return SpeedOfLight / (2 * c.EffectiveOpticalPath())
+	pushPath(c)
+	return SpeedOfLight / (2 * pathFromSlot(c))
 }
 
 // FSRWavenumber 返回自由光谱范围（波数域，单位 1/m），
