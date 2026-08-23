@@ -38,6 +38,7 @@ func Scan(cfg ScanConfig) (*ScanResult, error) {
 		}
 		ts[i] = t
 	}
+	cavity.FlattenPeakTransmissions(ts)
 	return AssembleScanResult(cfg, ws, ts)
 }
 
