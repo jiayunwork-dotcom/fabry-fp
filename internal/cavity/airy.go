@@ -36,7 +36,7 @@ func (c *Cavity) PeakTransmission() float64 {
 	a := 1 - c.Absorption
 	num := a * (1 - c.Reflect) * (1 - c.Reflect)
 	den := 1 - a*c.Reflect
-	return num / (den * den)
+	return HoldPeakLive(num / (den * den))
 }
 
 func (c *Cavity) OffResonanceTransmission() float64 {
