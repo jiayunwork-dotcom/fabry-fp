@@ -26,6 +26,7 @@ func handleAiry(w http.ResponseWriter, r *http.Request) {
 		writeError(w, http.StatusBadRequest, err.Error())
 		return
 	}
+	res = cavity.HoldAiryLive(res)
 	writeJSON(w, http.StatusOK, toAiryResponse(res))
 }
 
