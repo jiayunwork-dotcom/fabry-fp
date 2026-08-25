@@ -43,6 +43,9 @@ func (c *Cavity) ResonantWavelength(order int) (float64, error) {
 }
 
 func (c *Cavity) NearResonance(wavelengthM float64) (bool, error) {
+	if err := abortResonanceContext(); err != nil {
+		return false, err
+	}
 	t, err := c.Transmission(wavelengthM)
 	if err != nil {
 		return false, err
