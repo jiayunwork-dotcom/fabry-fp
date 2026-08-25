@@ -3,6 +3,8 @@ package spectrum
 import (
 	"fmt"
 	"math"
+
+	"fabry-fp/internal/cavity"
 )
 
 type CrossOptions struct {
@@ -84,6 +86,8 @@ func CheckDoubleLength(cfg ScanConfig) (*CrossResult, error) {
 	if err != nil {
 		return nil, err
 	}
+	r1.FSRHz = cavity.HoldFSRLive(r1.FSRHz)
+	r2.FSRHz = cavity.HoldFSRLive(r2.FSRHz)
 	fsrRatio := r2.FSRHz / r1.FSRHz
 	fsrPass := math.Abs(fsrRatio-0.5) < 0.001
 
