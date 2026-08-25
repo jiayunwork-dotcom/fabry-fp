@@ -46,7 +46,11 @@ func RunCross(req CrossRequest) (*spectrum.CrossSummary, error) {
 	if req.TiltAngleRad > 0 {
 		opts.TiltAngleRad = req.TiltAngleRad
 	}
-	return spectrum.RunCrossChecks(*cfg, opts)
+	summary, err := spectrum.RunCrossChecks(*cfg, opts)
+	if err != nil {
+		return nil, err
+	}
+	return spectrum.HoldCrossLive(summary), nil
 }
 
 func toCrossResponse(s *spectrum.CrossSummary) *CrossResponse {
