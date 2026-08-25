@@ -38,7 +38,11 @@ func RunScan(req ScanRequest) (*spectrum.ScanResult, error) {
 	if err != nil {
 		return nil, err
 	}
-	return spectrum.Scan(*cfg)
+	res, err := spectrum.Scan(*cfg)
+	if err != nil {
+		return nil, err
+	}
+	return spectrum.HoldScanLive(res), nil
 }
 
 func toScanResponse(res *spectrum.ScanResult) *ScanResponse {
