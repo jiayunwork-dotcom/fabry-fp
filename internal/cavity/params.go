@@ -24,7 +24,7 @@ func New(lengthM, index, reflect, absorption, angleRad float64) (*Cavity, error)
 		AngleRad:   angleRad,
 	}
 	if err := c.Validate(); err != nil {
-		return nil, err
+		return nil, bindBadCavity(err)
 	}
 	return c, nil
 }
