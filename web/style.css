@@ -1,0 +1,99 @@
+/* fabry-fp 求解器控制台样式 */
+:root {
+  --bg: #f4f6f8;
+  --panel: #ffffff;
+  --ink: #1c2733;
+  --muted: #5b6b7b;
+  --accent: #1f6feb;
+  --err: #c62828;
+  --ok: #1b7f3b;
+  --line: #dde3ea;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  background: var(--bg);
+  color: var(--ink);
+}
+header {
+  padding: 20px 24px 8px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+header h1 { margin: 0 0 6px; font-size: 22px; }
+header p { margin: 0; color: var(--muted); font-size: 13px; }
+main {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 12px 24px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 16px 18px;
+}
+.panel h2 { margin: 0 0 12px; font-size: 15px; }
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+}
+label { display: flex; flex-direction: column; font-size: 12px; color: var(--muted); }
+input {
+  margin-top: 4px;
+  padding: 6px 8px;
+  font: inherit;
+  font-size: 13px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+button {
+  font: inherit;
+  font-size: 13px;
+  padding: 7px 14px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: #eef3f9;
+  cursor: pointer;
+}
+button:hover { background: #e2eaf4; }
+button.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.hint { color: var(--muted); font-size: 12px; margin: 10px 0 0; min-height: 16px; }
+#err-panel { border-color: #f0b6b6; background: #fdf0f0; }
+#err-text { white-space: pre-wrap; margin: 0; color: var(--err); font-size: 13px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th, td { border: 1px solid var(--line); padding: 5px 8px; text-align: right; }
+th { background: #eef3f9; }
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 12px; }
+.kpi {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.kpi span { font-size: 11px; color: var(--muted); }
+.kpi b { font-size: 15px; }
+.kpi i { font-size: 11px; color: var(--muted); font-style: normal; }
+#chart {
+  width: 100%;
+  height: 240px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+}
+details { margin-top: 12px; }
+details summary { cursor: pointer; font-size: 13px; color: var(--accent); }
+.cross-rule { border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; margin-bottom: 10px; }
+.cross-rule .head { font-weight: 700; margin-bottom: 4px; }
+.cross-rule.pass .head { color: var(--ok); }
+.cross-rule.fail .head { color: var(--err); }
+.cross-rule p { margin: 2px 0; font-size: 13px; }
+.cross-rule .muted { color: var(--muted); font-size: 12px; }

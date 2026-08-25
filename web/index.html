@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fabry–Pérot 腔透射核算</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>Fabry–Pérot 腔透射核算</h1>
+  <p>输入腔长、折射率、反射率与波长（或波段），由后端 Airy 公式给出透射率、FSR、精细度与峰表。</p>
+</header>
+
+<main>
+  <section class="panel">
+    <h2>腔参数与波段</h2>
+    <div class="form-grid">
+      <label>腔长 L（mm）
+        <input id="length_mm" type="number" step="any" value="1">
+      </label>
+      <label>折射率 n
+        <input id="index" type="number" step="any" value="1">
+      </label>
+      <label>反射率 R（0 ≤ R &lt; 1）
+        <input id="reflectivity" type="number" step="any" value="0.9">
+      </label>
+      <label>单程吸收 A
+        <input id="absorption" type="number" step="any" value="0">
+      </label>
+      <label>入射角 θ（度）
+        <input id="angle_deg" type="number" step="any" value="0">
+      </label>
+      <label>单点波长 λ（nm，airy 用）
+        <input id="wavelength_nm" type="number" step="any" value="633">
+      </label>
+      <label>波段下界 λmin（nm）
+        <input id="wmin_nm" type="number" step="any" value="630">
+      </label>
+      <label>波段上界 λmax（nm）
+        <input id="wmax_nm" type="number" step="any" value="636">
+      </label>
+      <label>采样点数
+        <input id="points" type="number" step="1" value="6001">
+      </label>
+    </div>
+    <div class="actions">
+      <button id="btn-example" type="button">加载示例（air-gap）</button>
+      <button id="btn-airy" type="button">单点 Airy 核算</button>
+      <button id="btn-scan" type="button">计算光谱 /api/scan</button>
+      <button id="btn-cross" type="button">交叉规则自查</button>
+    </div>
+    <p id="hint" class="hint"></p>
+  </section>
+
+  <section class="panel" id="err-panel" hidden>
+    <h2>后端错误</h2>
+    <pre id="err-text"></pre>
+  </section>
+
+  <section class="panel" id="airy-panel" hidden>
+    <h2>单点核算结果（/api/airy）</h2>
+    <table id="airy-table"></table>
+  </section>
+
+  <section class="panel" id="scan-panel" hidden>
+    <h2>光谱扫描结果（/api/scan）</h2>
+    <div class="kpis">
+      <div class="kpi"><span>FSR</span><b id="fsr-hz"></b><i id="fsr-wl"></i></div>
+      <div class="kpi"><span>精细度 ℱ</span><b id="finesse"></b><i id="eff-finesse"></i></div>
+      <div class="kpi"><span>检出峰数</span><b id="peak-count"></b><i id="expected-peaks"></i></div>
+      <div class="kpi"><span>峰间隔偏离 FSR</span><b id="spacing-dev"></b><i id="spacing-ok"></i></div>
+    </div>
+    <svg id="chart" viewBox="0 0 760 260" preserveAspectRatio="none"></svg>
+    <details>
+      <summary>峰表（级次 / 波长 / 透射率 / 半高全宽）</summary>
+      <table id="peak-table"></table>
+    </details>
+  </section>
+
+  <section class="panel" id="cross-panel" hidden>
+    <h2>交叉规则自查（/api/cross）</h2>
+    <div id="cross-results"></div>
+  </section>
+</main>
+
+<script src="app.js"></script>
+</body>
+</html>
