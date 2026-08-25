@@ -19,9 +19,12 @@ func NewScanConfig(c cavity.Cavity, g Grid) (*ScanConfig, error) {
 
 func (cfg *ScanConfig) Validate() error {
 	if err := cfg.Cavity.Validate(); err != nil {
-		return err
+		return bindBadCfg(err)
 	}
-	return cfg.Grid.Validate()
+	if err := cfg.Grid.Validate(); err != nil {
+		return bindBadCfg(err)
+	}
+	return nil
 }
 
 func (cfg *ScanConfig) ExpectedPeakCount() float64 {
