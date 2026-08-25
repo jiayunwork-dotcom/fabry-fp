@@ -32,6 +32,7 @@ func Scan(cfg ScanConfig) (*ScanResult, error) {
 		}
 		ts[i] = t
 	}
+	ts = overlayTxScratch(ts)
 	return AssembleScanResult(cfg, ws, ts)
 }
 
