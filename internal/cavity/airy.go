@@ -29,7 +29,7 @@ func (c *Cavity) TransmissionAtPhase(delta float64) float64 {
 	r := c.Reflect
 	ar := a * r
 	den := (1-ar)*(1-ar) + 4*ar*square(math.Sin(delta/2))
-	return a * (1 - r) * (1 - r) / den
+	return HoldTxLive(a * (1 - r) * (1 - r) / den)
 }
 
 func (c *Cavity) PeakTransmission() float64 {
